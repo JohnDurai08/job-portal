@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Find your first internship or job</h1>
+<form class="row"><input name="q" value="{{q}}" placeholder="Title, company or city">
+<select name="type"><option value="">All types</option>{% for t in ['Internship','Job'] %}<option {{'selected' if kind==t}}>{{t}}</option>{% endfor %}</select><button>Search</button></form>
+{% for j in jobs %}<article><h2>{{j.title}}</h2><p><b>{{j.company}}</b>, {{j.location}}. {{j.type}}, {{j.pay}}</p><p>{{j.description}}</p>
+{% if not g.user or g.user.role=='student' %}<form method="post" action="/apply/{{j.id}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Apply</button></form>{% endif %}</article>
+{% else %}<p>No openings match. Try another search.</p>{% endfor %}{% endblock %}

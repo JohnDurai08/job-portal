@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<h1>Welcome, {{g.user.name}}</h1>
+{% if g.user.role=='student' %}<h2>Your resume</h2>{% if g.user.resume %}<p><a href="/resume/{{g.user.resume}}">Download current resume</a></p>{% endif %}
+<form method="post" action="/resume" enctype="multipart/form-data" class="row"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="file" name="resume" accept=".pdf" required><button>Upload resume</button></form>
+<h2>Your applications</h2>{% else %}<h2>Applicants</h2>{% endif %}
+{% for a in rows %}<article><h2>{{a.title}}</h2>
+{% if g.user.role=='student' %}<p>{{a.company}}. Status: <b>{{a.status}}</b></p>
+{% else %}<p>{{a.name}} ({{a.email}}). Status: <b>{{a.status}}</b>. <a href="/resume/{{a.resume}}">Resume</a></p>
+<form method="post" action="/status/{{a.id}}" class="row"><input type="hidden" name="csrf" value="{{session.csrf}}">{% for s in ['Shortlisted','Selected','Rejected'] %}<button name="status" value="{{s}}">{{s}}</button>{% endfor %}</form>{% endif %}</article>
+{% else %}<p>No applications yet.</p>{% endfor %}{% endblock %}

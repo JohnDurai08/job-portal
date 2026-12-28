@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Post an opening</h1><form method="post" class="stack"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input name="title" placeholder="Title" required><input name="company" placeholder="Company" required><input name="location" placeholder="Location" required>
+<select name="type"><option>Internship</option><option>Job</option></select><input name="pay" placeholder="Stipend or salary" required>
+<textarea name="description" rows="5" placeholder="Description" required></textarea><button>Post opening</button></form>{% endblock %}
